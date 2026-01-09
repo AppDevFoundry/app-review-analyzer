@@ -114,12 +114,12 @@ export function PauseAppDialog({
           <Button variant="outline" size="sm">
             {isPaused ? (
               <>
-                <Play className="mr-2 h-3 w-3" />
+                <Play className="mr-2 size-3" />
                 Resume
               </>
             ) : (
               <>
-                <Pause className="mr-2 h-3 w-3" />
+                <Pause className="mr-2 size-3" />
                 Pause
               </>
             )}
@@ -168,7 +168,7 @@ export function PauseAppDialog({
             disabled={isSubmitting}
           >
             {isSubmitting && (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 size-4 animate-spin" />
             )}
             {isSubmitting
               ? isPaused

@@ -18,7 +18,17 @@ import { Icons } from "@/components/shared/icons"
 /**
  * Test user configurations matching the seed script
  */
-const TEST_USERS = [
+type TestUser = {
+  email: string
+  label: string
+  scenario: string
+  plan: string
+  apps: string
+  role?: string
+  highlight?: boolean
+}
+
+const TEST_USERS: TestUser[] = [
   {
     email: "owner@starter.dev",
     label: "Owner (Starter - Empty)",
@@ -72,7 +82,7 @@ const TEST_USERS = [
     role: "VIEWER",
     apps: "2/10",
   },
-] as const
+]
 
 export function TestUserSelector() {
   const [loadingEmail, setLoadingEmail] = useState<string | null>(null)
@@ -108,18 +118,18 @@ export function TestUserSelector() {
 
   return (
     <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-      <div className="flex items-center gap-2 mb-3">
+      <div className="mb-3 flex items-center gap-2">
         <Icons.warning className="size-4 text-blue-600" />
         <p className="text-sm font-semibold text-blue-900">
           Development Test Users
         </p>
       </div>
 
-      <p className="text-xs text-blue-700 mb-4">
+      <p className="mb-4 text-xs text-blue-700">
         Quick login buttons for testing different scenarios (disabled in production)
       </p>
 
-      <div className="space-y-2 max-h-[400px] overflow-y-auto pr-1">
+      <div className="max-h-[400px] space-y-2 overflow-y-auto pr-1">
         {TEST_USERS.map((user) => (
           <button
             key={user.email}
@@ -127,7 +137,7 @@ export function TestUserSelector() {
             onClick={() => handleDevLogin(user.email)}
             disabled={loadingEmail !== null}
             className={cn(
-              "w-full text-left rounded-md border p-3 transition-all",
+              "w-full rounded-md border p-3 text-left transition-all",
               "hover:bg-white hover:shadow-sm",
               user.highlight
                 ? "border-blue-300 bg-blue-100"
@@ -137,9 +147,9 @@ export function TestUserSelector() {
             )}
           >
             <div className="flex items-start justify-between gap-2">
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <p className="text-sm font-medium text-gray-900 truncate">
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex items-center gap-2">
+                  <p className="truncate text-sm font-medium text-gray-900">
                     {user.label}
                   </p>
                   {user.highlight && (
@@ -148,21 +158,21 @@ export function TestUserSelector() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
+                <p className="text-xs leading-relaxed text-gray-600">
                   {user.scenario}
                 </p>
               </div>
               {loadingEmail === user.email && (
-                <Icons.spinner className="size-4 animate-spin text-blue-600 flex-shrink-0 mt-0.5" />
+                <Icons.spinner className="mt-0.5 size-4 shrink-0 animate-spin text-blue-600" />
               )}
             </div>
           </button>
         ))}
       </div>
 
-      <div className="mt-3 pt-3 border-t border-blue-200">
+      <div className="mt-3 border-t border-blue-200 pt-3">
         <p className="text-xs text-blue-600">
-          💡 Need fresh data? Run: <code className="bg-blue-100 px-1 py-0.5 rounded">pnpm run db:seed</code>
+          💡 Need fresh data? Run: <code className="rounded bg-blue-100 px-1 py-0.5">pnpm run db:seed</code>
         </p>
       </div>
     </div>

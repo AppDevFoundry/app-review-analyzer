@@ -184,7 +184,7 @@ export function AddAppDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant={variant}>
-          <Plus className="mr-2 h-4 w-4" />
+          <Plus className="mr-2 size-4" />
           Add App
         </Button>
       </DialogTrigger>
@@ -318,7 +318,7 @@ export function AddAppDialog({
               </Button>
               <Button type="submit" disabled={isSubmitting || isAtLimit}>
                 {isSubmitting && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="mr-2 size-4 animate-spin" />
                 )}
                 {isSubmitting ? "Adding..." : "Add App"}
               </Button>

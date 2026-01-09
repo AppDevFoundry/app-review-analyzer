@@ -117,7 +117,7 @@ export function DeleteAppDialog({
       <AlertDialogTrigger asChild>
         {children || (
           <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
-            <Trash2 className="mr-2 h-3 w-3" />
+            <Trash2 className="mr-2 size-3" />
             Delete
           </Button>
         )}
@@ -125,7 +125,7 @@ export function DeleteAppDialog({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2 text-destructive">
-            <Trash2 className="h-5 w-5" />
+            <Trash2 className="size-5" />
             Delete {appName}?
           </AlertDialogTitle>
           <AlertDialogDescription asChild>
@@ -173,7 +173,7 @@ export function DeleteAppDialog({
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {isSubmitting && (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="mr-2 size-4 animate-spin" />
             )}
             {isSubmitting ? "Deleting..." : "Delete App"}
           </AlertDialogAction>

@@ -7,7 +7,7 @@ import { env } from "@/env.mjs";
 import { sendVerificationRequest } from "@/lib/email";
 import { prisma } from "@/lib/db";
 
-const providers = [
+const providers: NextAuthConfig["providers"] = [
   Google({
     clientId: env.GOOGLE_CLIENT_ID,
     clientSecret: env.GOOGLE_CLIENT_SECRET,

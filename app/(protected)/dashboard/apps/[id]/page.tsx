@@ -46,7 +46,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
       <div className="flex items-center gap-4">
         <Link href="/dashboard/apps">
           <Button variant="ghost" size="sm">
-            <ChevronLeft className="mr-2 h-4 w-4" />
+            <ChevronLeft className="mr-2 size-4" />
             Back to Apps
           </Button>
         </Link>
@@ -55,7 +55,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
       {/* App Header */}
       <div className="flex items-start justify-between">
         <div className="flex items-start gap-4">
-          <Avatar className="h-16 w-16 rounded-xl">
+          <Avatar className="size-16 rounded-xl">
             <AvatarImage src={app.iconUrl || undefined} alt={app.name} />
             <AvatarFallback className="rounded-xl text-lg">
               {app.name.slice(0, 2).toUpperCase()}
@@ -70,7 +70,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
               </Badge>
               {app.averageRating && (
                 <div className="flex items-center gap-1 text-sm">
-                  <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                  <Star className="size-4 fill-yellow-400 text-yellow-400" />
                   <span className="font-medium">{app.averageRating.toFixed(1)}</span>
                   <span className="text-muted-foreground">
                     ({app.ratingCount?.toLocaleString()} ratings)
@@ -87,7 +87,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Reviews</CardTitle>
-            <MessageSquare className="h-4 w-4 text-muted-foreground" />
+            <MessageSquare className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{app._count.reviews.toLocaleString()}</div>
@@ -100,7 +100,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Analyses</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            <TrendingUp className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{app._count.reviewSnapshots}</div>
@@ -113,7 +113,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Last Synced</CardTitle>
-            <Calendar className="h-4 w-4 text-muted-foreground" />
+            <Calendar className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
@@ -156,17 +156,17 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
                   const percentage = reviews.length > 0 ? (count / reviews.length) * 100 : 0
                   return (
                     <div key={rating} className="flex items-center gap-2">
-                      <div className="flex items-center gap-1 w-16">
-                        <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
+                      <div className="flex w-16 items-center gap-1">
+                        <Star className="size-3 fill-yellow-400 text-yellow-400" />
                         <span className="text-sm font-medium">{rating}</span>
                       </div>
-                      <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
+                      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
                         <div
                           className="h-full bg-yellow-400"
                           style={{ width: `${percentage}%` }}
                         />
                       </div>
-                      <span className="text-sm text-muted-foreground w-12 text-right">
+                      <span className="w-12 text-right text-sm text-muted-foreground">
                         {count}
                       </span>
                     </div>
@@ -181,10 +181,10 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
             {reviews.length === 0 ? (
               <Card>
                 <CardContent className="flex flex-col items-center justify-center py-12">
-                  <MessageSquare className="h-12 w-12 text-muted-foreground mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">No Reviews Yet</h3>
-                  <p className="text-sm text-muted-foreground text-center max-w-sm">
-                    Reviews will appear here once they're fetched from the App Store.
+                  <MessageSquare className="mb-4 size-12 text-muted-foreground" />
+                  <h3 className="mb-2 text-lg font-semibold">No Reviews Yet</h3>
+                  <p className="max-w-sm text-center text-sm text-muted-foreground">
+                    Reviews will appear here once they&apos;re fetched from the App Store.
                   </p>
                 </CardContent>
               </Card>
@@ -199,7 +199,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
                             {Array.from({ length: 5 }).map((_, i) => (
                               <Star
                                 key={i}
-                                className={`h-4 w-4 ${
+                                className={`size-4 ${
                                   i < review.rating
                                     ? "fill-yellow-400 text-yellow-400"
                                     : "text-muted"
@@ -239,7 +239,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm whitespace-pre-wrap">{review.content}</p>
+                    <p className="whitespace-pre-wrap text-sm">{review.content}</p>
                   </CardContent>
                 </Card>
               ))
@@ -252,9 +252,9 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
           {!insights || !insights.insights || insights.insights.length === 0 ? (
             <Card>
               <CardContent className="flex flex-col items-center justify-center py-12">
-                <TrendingUp className="h-12 w-12 text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No Insights Yet</h3>
-                <p className="text-sm text-muted-foreground text-center max-w-sm">
+                <TrendingUp className="mb-4 size-12 text-muted-foreground" />
+                <h3 className="mb-2 text-lg font-semibold">No Insights Yet</h3>
+                <p className="max-w-sm text-center text-sm text-muted-foreground">
                   Insights will appear here once an analysis is run on the reviews.
                 </p>
               </CardContent>
@@ -293,13 +293,13 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
                         <Separator />
                         <h4 className="text-sm font-medium">Example Reviews:</h4>
                         {insight.reviewLinks.map((link: any) => (
-                          <div key={link.id} className="pl-4 border-l-2 space-y-1">
+                          <div key={link.id} className="space-y-1 border-l-2 pl-4">
                             <div className="flex items-center gap-2">
                               <div className="flex">
                                 {Array.from({ length: 5 }).map((_, i) => (
                                   <Star
                                     key={i}
-                                    className={`h-3 w-3 ${
+                                    className={`size-3 ${
                                       i < link.review.rating
                                         ? "fill-yellow-400 text-yellow-400"
                                         : "text-muted"
@@ -315,7 +315,7 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
                               <p className="text-sm font-medium">{link.review.title}</p>
                             )}
                             {link.excerpt && (
-                              <p className="text-sm text-muted-foreground italic">
+                              <p className="text-sm italic text-muted-foreground">
                                 &quot;{link.excerpt}&quot;
                               </p>
                             )}
@@ -335,9 +335,9 @@ export default async function AppDetailsPage({ params }: AppDetailsPageProps) {
           {!app.reviewSnapshots || app.reviewSnapshots.length === 0 ? (
             <Card>
               <CardContent className="flex flex-col items-center justify-center py-12">
-                <Calendar className="h-12 w-12 text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold mb-2">No Analysis History</h3>
-                <p className="text-sm text-muted-foreground text-center max-w-sm">
+                <Calendar className="mb-4 size-12 text-muted-foreground" />
+                <h3 className="mb-2 text-lg font-semibold">No Analysis History</h3>
+                <p className="max-w-sm text-center text-sm text-muted-foreground">
                   Analysis history will appear here once reviews are analyzed.
                 </p>
               </CardContent>

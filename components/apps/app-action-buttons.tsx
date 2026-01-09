@@ -69,9 +69,9 @@ export function AppActionButtons({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+        <Button variant="ghost" size="sm" className="size-8 p-0">
           <span className="sr-only">Open actions menu</span>
-          <MoreHorizontal className="h-4 w-4" />
+          <MoreHorizontal className="size-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[200px]">
@@ -81,7 +81,7 @@ export function AppActionButtons({
         {/* View Details */}
         <DropdownMenuItem asChild>
           <Link href={`/dashboard/apps/${appId}`} className="cursor-pointer">
-            <Eye className="mr-2 h-4 w-4" />
+            <Eye className="mr-2 size-4" />
             View Details
           </Link>
         </DropdownMenuItem>
@@ -99,12 +99,12 @@ export function AppActionButtons({
             >
               {isPaused ? (
                 <>
-                  <Play className="mr-2 h-4 w-4" />
+                  <Play className="mr-2 size-4" />
                   Resume
                 </>
               ) : (
                 <>
-                  <Pause className="mr-2 h-4 w-4" />
+                  <Pause className="mr-2 size-4" />
                   Pause
                 </>
               )}
@@ -121,7 +121,7 @@ export function AppActionButtons({
                 onSelect={(e) => e.preventDefault()}
                 className="cursor-pointer text-destructive focus:text-destructive"
               >
-                <Trash2 className="mr-2 h-4 w-4" />
+                <Trash2 className="mr-2 size-4" />
                 Delete
               </DropdownMenuItem>
             </DeleteAppDialog>

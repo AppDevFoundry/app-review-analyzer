@@ -60,7 +60,7 @@ export function PlanLimitIndicator({
     <div className={cn("space-y-2", className)}>
       {/* Usage display */}
       <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground capitalize">
+        <span className="capitalize text-muted-foreground">
           {resourceType} used
         </span>
         <span className="font-medium">
@@ -74,7 +74,7 @@ export function PlanLimitIndicator({
       {/* Warning/info messages */}
       {isNearLimit && (
         <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-2 text-sm text-amber-900">
-          <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
+          <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <p>
             Only {remaining} {resourceType} {remaining === 1 ? "slot" : "slots"} remaining on{" "}
             {planName}
@@ -85,7 +85,7 @@ export function PlanLimitIndicator({
       {isAtLimit && showUpgrade && (
         <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-3">
           <div className="flex items-start gap-2 text-sm">
-            <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-destructive" />
+            <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
             <div className="flex-1 space-y-2">
               <p className="font-medium text-destructive">
                 Plan limit reached
@@ -100,7 +100,7 @@ export function PlanLimitIndicator({
                   className="h-8 border-destructive/20 text-destructive hover:bg-destructive/10"
                 >
                   Upgrade Plan
-                  <ArrowRight className="ml-1 h-3 w-3" />
+                  <ArrowRight className="ml-1 size-3" />
                 </Button>
               </Link>
             </div>

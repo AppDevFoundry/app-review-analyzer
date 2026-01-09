@@ -49,7 +49,7 @@ export function AppTable({ apps, userRole }: AppTableProps) {
             >
               <TableCell>
                 <div className="flex items-center gap-3">
-                  <Avatar className="h-10 w-10 rounded-lg">
+                  <Avatar className="size-10 rounded-lg">
                     <AvatarImage src={app.iconUrl || undefined} alt={app.name} />
                     <AvatarFallback className="rounded-lg">
                       {app.name.slice(0, 2).toUpperCase()}
@@ -71,7 +71,7 @@ export function AppTable({ apps, userRole }: AppTableProps) {
               <TableCell>
                 {app.averageRating ? (
                   <div className="flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                    <Star className="size-4 fill-yellow-400 text-yellow-400" />
                     <span className="font-medium">{app.averageRating.toFixed(1)}</span>
                     <span className="text-sm text-muted-foreground">
                       ({app.ratingCount?.toLocaleString()})
